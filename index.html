@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<link rel="icon" type="image/png" href="./logo.png" />
+<link rel="apple-touch-icon" href="./logo.png" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>যাকাত সচেতনতা ইনফোগ্রাফিক — ব্যানার প্রস্তুতকারী: এনামুল হাসান</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Bengali Fonts: Noto Sans Bengali & Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --emerald-deep: #021c15;
+      --emerald-mid: #053628;
+      --emerald-glow: #0b5a43;
+      --gold-primary: #d4af37;
+      --gold-bright: #f5df8c;
+      --gold-pale: #fff5cc;
+      --gold-dark: #9c7a1e;
+      --plum-deep: #480c2c;
+      --plum-light: #741748;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(16, 108, 81, 0.35) 0%, transparent 55%),
+        linear-gradient(160deg, #021c15 0%, #042d21 55%, #021913 100%);
+      color: #fffdf5;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .font-bn-display {
+      font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+    }
+
+    /* Main Infographic Card */
+    .poster-card {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(14, 110, 82, 0.42) 0%, rgba(5, 54, 40, 0.88) 58%, rgba(2, 28, 21, 0.98) 100%);
+      border: 2px solid rgba(212, 175, 55, 0.65);
+      border-radius: 18px;
+      box-shadow:
+        0 28px 75px rgba(0, 0, 0, 0.72),
+        0 0 42px rgba(212, 175, 55, 0.14),
+        inset 0 0 70px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+
+    /* Inner Double Frame with Gentle Sweep */
+    .poster-inner-frame {
+      position: absolute;
+      inset: 14px;
+      border: 1.5px solid rgba(245, 223, 140, 0.42);
+      border-radius: 12px;
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    .poster-inner-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 35%, rgba(255, 245, 204, 0.16) 50%, transparent 65%);
+      transform: translateX(-130%);
+      animation: frameSweep 10s ease-in-out infinite;
+    }
+
+    @keyframes frameSweep {
+      0%, 76% { transform: translateX(-130%); }
+      100% { transform: translateX(130%); }
+    }
+
+    /* Particle Canvas */
+    #dustCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Tall Vertical Side Watermarks */
+    .side-watermark {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+      font-size: clamp(0.82rem, 1.15vw, 1.05rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      opacity: 0.18;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 3;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+    }
+
+    .side-watermark.left {
+      left: 22px;
+      transform: translateY(-50%) rotate(180deg);
+    }
+
+    .side-watermark.right {
+      right: 22px;
+    }
+
+    /* Centered "যাকাত" Watermark Confined Between Badges */
+    .center-zakat-watermark {
+      position: absolute;
+      top: 53%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 44%;
+      font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+      font-size: clamp(3.4rem, 7.2vw, 6.2rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--gold-bright);
+      opacity: 0.095;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      white-space: nowrap;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Corner Rotating Islamic Mandalas */
+    .corner-mandala {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.28;
+    }
+    .corner-mandala.tl { top: -54px; left: -54px; animation: spinCW 54s linear infinite; }
+    .corner-mandala.tr { top: -54px; right: -54px; animation: spinCCW 58s linear infinite; }
+    .corner-mandala.bl { bottom: -54px; left: -54px; animation: spinCCW 56s linear infinite; }
+    .corner-mandala.br { bottom: -54px; right: -54px; animation: spinCW 52s linear infinite; }
+
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* Swaying Hanging Lanterns */
+    .lantern {
+      position: absolute;
+      top: 0;
+      z-index: 5;
+      pointer-events: none;
+      transform-origin: top center;
+    }
+    .lantern.left { left: 4.5%; animation: swayLeft 6.8s ease-in-out infinite; }
+    .lantern.right { right: 4.5%; animation: swayRight 7.4s ease-in-out infinite; }
+
+    @keyframes swayLeft {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3.5deg); }
+    }
+    @keyframes swayRight {
+      0%, 100% { transform: rotate(3deg); }
+      50% { transform: rotate(-3.5deg); }
+    }
+    .lantern-flame {
+      animation: flameGlow 3.2s ease-in-out infinite;
+    }
+    @keyframes flameGlow {
+      0%, 100% { opacity: 0.55; filter: drop-shadow(0 0 8px rgba(255, 224, 130, 0.5)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 18px rgba(255, 224, 130, 0.95)); }
+    }
+
+    /* Top Ribbon with Calm Readable Loop */
+    .top-ribbon {
+      background: linear-gradient(90deg, #b58922 0%, #f5e19a 24%, #fff8dc 50%, #f5e19a 76%, #b58922 100%);
+      color: #042b20;
+      border-radius: 8px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), 0 0 18px rgba(245, 223, 140, 0.24);
+      overflow: hidden;
+    }
+
+    .top-ribbon-text {
+      display: inline-block;
+      animation: ribbonCalmLoop 9.8s ease-in-out infinite;
+    }
+
+    .poster-card.is-replaying .top-ribbon-text {
+      animation: none;
+      opacity: 0;
+    }
+
+    @keyframes ribbonCalmLoop {
+      0% { opacity: 0; transform: translateY(10px); }
+      14% { opacity: 1; transform: translateY(0); }
+      80% { opacity: 1; transform: translateY(0); }
+      93% { opacity: 0; transform: translateY(-6px); }
+      100% { opacity: 0; transform: translateY(10px); }
+    }
+
+    /* Sharp Rectangular 4-Corner Rotating Golden Border Beam */
+    .hero-rect-frame {
+      position: relative;
+      border-radius: 4px;
+      padding: 3px;
+      background: rgba(212, 175, 55, 0.24);
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48), 0 0 24px rgba(212, 175, 55, 0.16);
+    }
+
+    .hero-rect-frame::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 240%;
+      height: 540%;
+      transform: translate(-50%, -50%);
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 270deg,
+        rgba(212, 175, 55, 0.45) 308deg,
+        #fff7d1 342deg,
+        #f5df8c 356deg,
+        transparent 360deg
+      );
+      animation: beamAroundRect 8s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes beamAroundRect {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .hero-rect-inner {
+      position: relative;
+      z-index: 1;
+      border-radius: 3px;
+      background: linear-gradient(160deg, rgba(7, 66, 49, 0.96), rgba(3, 30, 22, 0.99));
+      padding: 1.05rem 1.5rem;
+      border: 1px solid rgba(245, 223, 140, 0.36);
+    }
+
+    .gold-text-shimmer {
+      background: linear-gradient(110deg, #d4af37 0%, #fff6cc 26%, #f5df8c 50%, #fff6cc 74%, #c49a26 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textShimmer 6s linear infinite;
+    }
+
+    @keyframes textShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    /* Sub-Ribbon */
+    .sub-ribbon {
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.14), rgba(245, 223, 140, 0.32), rgba(212, 175, 55, 0.14));
+      border-top: 1.5px solid rgba(245, 223, 140, 0.72);
+      border-bottom: 1.5px solid rgba(245, 223, 140, 0.72);
+      border-radius: 6px;
+      color: #fff4c9;
+    }
+
+    /* Large Ornate Circular Badges */
+    .badge-item {
+      position: relative;
+      width: 244px;
+      height: 244px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .badge-item:hover {
+      transform: translateY(-7px) scale(1.03);
+      filter: drop-shadow(0 0 22px rgba(245, 223, 140, 0.38));
+    }
+
+    .badge-star-ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: spinCW 36s linear infinite;
+    }
+
+    .badge-col-right .badge-star-ring {
+      animation-name: spinCCW;
+    }
+
+    .badge-item:hover .badge-star-ring {
+      animation-duration: 18s;
+    }
+
+    .badge-circle-core {
+      position: relative;
+      z-index: 2;
+      width: 180px;
+      height: 180px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 26%, #117558 0%, #064231 68%, #022017 100%);
+      border: 2px solid var(--gold-bright);
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.55), 0 10px 24px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem;
+    }
+
+    .badge-circle-core::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 9999px;
+      border: 1px dashed rgba(245, 223, 140, 0.45);
+      pointer-events: none;
+    }
+
+    /* Bottom Ribbon */
+    .bottom-ribbon {
+      background: linear-gradient(90deg, #9c7a1e 0%, #e7c762 24%, #fff3c4 50%, #e7c762 76%, #9c7a1e 100%);
+      color: #03261b;
+      border-radius: 9999px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Contrasting Creator Pill */
+    .creator-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1.6rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, var(--plum-deep), var(--plum-light));
+      border: 1.5px solid var(--gold-bright);
+      color: #fff7d6;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 0 20px rgba(245, 223, 140, 0.25);
+      animation: creatorPulse 3.8s ease-in-out infinite;
+    }
+
+    @keyframes creatorPulse {
+      0%, 100% { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 0 12px rgba(245, 223, 140, 0.22); }
+      50% { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.58), 0 0 24px rgba(245, 223, 140, 0.48); }
+    }
+
+    /* Staggered Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Control Buttons */
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.68rem 1.4rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      background: rgba(6, 66, 49, 0.92);
+      color: #fff4c9;
+      border: 1.5px solid rgba(245, 223, 140, 0.68);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover {
+      background: #0d7355;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48), 0 0 16px rgba(245, 223, 140, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      .side-watermark { display: none; }
+      .corner-mandala { width: 128px; height: 128px; }
+      .lantern { transform: scale(0.72); }
+      .badge-item { width: 192px; height: 192px; }
+      .badge-circle-core { width: 142px; height: 142px; padding: 0.65rem; }
+      .center-zakat-watermark { max-width: 80%; font-size: 3.6rem; top: 50%; }
+    }
+  </style>
+</head>
+<body class="px-3 py-5 sm:px-6 sm:py-8">
+
+  <!-- Main Infographic Banner Card -->
+  <main id="posterCard" class="poster-card px-5 py-9 sm:px-12 sm:py-12 md:px-16 md:py-14">
+
+    <!-- Tall Vertical Side Watermarks -->
+    <div class="side-watermark left" aria-hidden="true">
+      অভাবী কিন্তু হাত পাতে না এমন ব্যক্তিকে যাকাতের জন্য নির্বাচন করুন
+    </div>
+    <div class="side-watermark right" aria-hidden="true">
+      অভাবী কিন্তু হাত পাতে না এমন ব্যক্তিকে যাকাতের জন্য নির্বাচন করুন
+    </div>
+
+    <!-- Centered "যাকাত" Watermark Between the 4 Circular Badges -->
+    <div class="center-zakat-watermark" aria-hidden="true">যাকাত</div>
+
+    <!-- Subtle Floating Golden Particles -->
+    <canvas id="dustCanvas"></canvas>
+
+    <!-- Inner Frame -->
+    <div class="poster-inner-frame"></div>
+
+    <!-- 4 Corner Rotating Islamic Mandalas -->
+    <svg class="corner-mandala tl" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <g stroke="#f5df8c" stroke-width="1.4">
+        <circle cx="100" cy="100" r="88" stroke-dasharray="6 6"/>
+        <circle cx="100" cy="100" r="64"/>
+        <rect x="52" y="52" width="96" height="96"/>
+        <rect x="52" y="52" width="96" height="96" transform="rotate(45 100 100)"/>
+        <circle cx="100" cy="100" r="24"/>
+      </g>
+    </svg>
+    <svg class="corner-mandala tr" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <g stroke="#f5df8c" stroke-width="1.4">
+        <circle cx="100" cy="100" r="88" stroke-dasharray="6 6"/>
+        <circle cx="100" cy="100" r="64"/>
+        <rect x="52" y="52" width="96" height="96"/>
+        <rect x="52" y="52" width="96" height="96" transform="rotate(45 100 100)"/>
+        <circle cx="100" cy="100" r="24"/>
+      </g>
+    </svg>
+    <svg class="corner-mandala bl" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <g stroke="#f5df8c" stroke-width="1.4">
+        <circle cx="100" cy="100" r="88" stroke-dasharray="6 6"/>
+        <circle cx="100" cy="100" r="64"/>
+        <rect x="52" y="52" width="96" height="96"/>
+        <rect x="52" y="52" width="96" height="96" transform="rotate(45 100 100)"/>
+        <circle cx="100" cy="100" r="24"/>
+      </g>
+    </svg>
+    <svg class="corner-mandala br" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <g stroke="#f5df8c" stroke-width="1.4">
+        <circle cx="100" cy="100" r="88" stroke-dasharray="6 6"/>
+        <circle cx="100" cy="100" r="64"/>
+        <rect x="52" y="52" width="96" height="96"/>
+        <rect x="52" y="52" width="96" height="96" transform="rotate(45 100 100)"/>
+        <circle cx="100" cy="100" r="24"/>
+      </g>
+    </svg>
+
+    <!-- Swaying Hanging Lanterns -->
+    <div class="lantern left hidden sm:block" aria-hidden="true">
+      <svg width="64" height="154" viewBox="0 0 64 154" fill="none">
+        <line x1="32" y1="0" x2="32" y2="34" stroke="#f5df8c" stroke-width="2"/>
+        <circle cx="32" cy="38" r="4" fill="#d4af37"/>
+        <path d="M20 52 Q32 41 44 52 L50 96 Q32 114 14 96 Z" fill="#064231" stroke="#f5df8c" stroke-width="2"/>
+        <ellipse cx="32" cy="78" rx="9" ry="15" fill="#ffe89e" class="lantern-flame"/>
+        <path d="M18 98 L46 98 L39 112 L25 112 Z" fill="#d4af37"/>
+        <line x1="32" y1="112" x2="32" y2="128" stroke="#f5df8c" stroke-width="1.8"/>
+      </svg>
+    </div>
+    <div class="lantern right hidden sm:block" aria-hidden="true">
+      <svg width="64" height="154" viewBox="0 0 64 154" fill="none">
+        <line x1="32" y1="0" x2="32" y2="34" stroke="#f5df8c" stroke-width="2"/>
+        <circle cx="32" cy="38" r="4" fill="#d4af37"/>
+        <path d="M20 52 Q32 41 44 52 L50 96 Q32 114 14 96 Z" fill="#064231" stroke="#f5df8c" stroke-width="2"/>
+        <ellipse cx="32" cy="78" rx="9" ry="15" fill="#ffe89e" class="lantern-flame"/>
+        <path d="M18 98 L46 98 L39 112 L25 112 Z" fill="#d4af37"/>
+        <line x1="32" y1="112" x2="32" y2="128" stroke="#f5df8c" stroke-width="1.8"/>
+      </svg>
+    </div>
+
+    <!-- Foreground Layout -->
+    <div class="relative z-10 flex flex-col items-center">
+
+      <!-- 1. Top Ribbon -->
+      <header class="top-ribbon w-full max-w-[780px] px-5 py-3.5 text-center mb-8 reveal" data-delay="60">
+        <p class="top-ribbon-text font-bn-display font-bold text-base sm:text-xl md:text-[1.4rem] leading-snug m-0">
+          যাকাত হকদারের অধিকার, উপযুক্ত ব্যক্তির হাতে পৌঁছে দেওয়া আপনার দায়িত্ব
+        </p>
+      </header>
+
+      <!-- 3-Column Balanced Grid -->
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+
+        <!-- Left Badges -->
+        <div class="order-2 lg:order-1 lg:col-span-3 grid grid-cols-2 lg:grid-cols-1 gap-7">
+          <!-- Badge 1 -->
+          <div class="badge-item reveal" data-delay="180">
+            <svg class="badge-star-ring" viewBox="0 0 220 220" fill="none">
+              <defs>
+                <linearGradient id="ringGrad1" x1="0" y1="0" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f5df8c"/>
+                  <stop offset="50%" stop-color="#d4af37"/>
+                  <stop offset="100%" stop-color="#9c7a1e"/>
+                </linearGradient>
+              </defs>
+              <g transform="translate(110,110)">
+                <rect x="-72" y="-72" width="144" height="144" rx="8" stroke="url(#ringGrad1)" stroke-width="2.2" fill="rgba(212,175,55,0.08)"/>
+                <rect x="-72" y="-72" width="144" height="144" rx="8" stroke="url(#ringGrad1)" stroke-width="2" transform="rotate(30)" fill="rgba(212,175,55,0.06)"/>
+                <rect x="-72" y="-72" width="144" height="144" rx="8" stroke="url(#ringGrad1)" stroke-width="2" transform="rotate(60)" fill="rgba(212,175,55,0.06)"/>
+                <circle r="98" stroke="rgba(245,223,140,0.45)" stroke-width="1.2" stroke-dasharray="5 6"/>
+              </g>
+            </svg>
+            <div class="badge-circle-core">
+              <svg class="w-9 h-9 mb-2 text-[#f5df8c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0L7 7zm10 0l-3 7a3 3 0 0 0 6 0l-3-7zM8 21h8"/>
+              </svg>
+              <p class="font-bn-display font-bold text-sm sm:text-[1.02rem] text-[#fff4c9] leading-snug m-0">
+                হিসাব করে<br/>যাকাত দিন
+              </p>
+            </div>
+          </div>
+
+          <!-- Badge 3 -->
+          <div class="badge-item reveal" data-delay="340">
+            <svg class="badge-star-ring" viewBox="0 0 220 220" fill="none">
+              <defs>
+                <linearGradient id="ringGrad3" x1="0" y1="0" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f5df8c"/>
+                  <stop offset="50%" stop-color="#d4af37"/>
+                  <stop offset="100%" stop-color="#9c7a1e"/>
+                </linearGradient>
+              </defs>
+              <g transform="translate(110,110)">
+                <rect x="-72" y="-72" width="144" height="144" rx="8" stroke="url(#ringGrad3)" stroke-width="2.2" fill="rgba(212,175,55,0.08)"/>
+                <rect x="-72" y="-72" width="144" height="144" rx="8" stroke="url(#ringGrad3)" stroke-width="2" transform="rotate(30)" fill="rgba(212,175,55,0.06)"/>
+                <rect x="-72" y="-72" width="144" height="144" rx="8" stroke="url(#ringGrad3)" stroke-width="2" transform="rotate(60)" fill="rgba(212,175,55,0.06)"/>
+                <circle r="98" stroke="rgba(245,223,140,0.45)" stroke-width="1.2" stroke-dasharray="5 6"/>
+              </g>
+            </svg>
+            <div class="badge-circle-core">
+              <svg class="w-9 h-9 mb-2 text-[#f5df8c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="10.5" cy="10.5" r="6.5"/>
+                <line x1="20" y1="20" x2="15.2" y2="15.2"/>
+                <circle cx="10.5" cy="8.5" r="2"/>
+                <path d="M7.2 13.5c.7-1.4 1.9-2 3.3-2s2.6.6 3.3 2"/>
+              </svg>
+              <p class="font-bn-display font-bold text-xs sm:text-[0.95rem] text-[#fff4c9] leading-snug m-0">
+                আপনার চারপাশের<br/>উপযুক্ত ব্যক্তিকে<br/>খোঁজ করুন
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Content -->
+        <div class="order-1 lg:order-2 lg:col-span-6 flex flex-col items-center text-center px-1 sm:px-3">
+
+          <!-- 2. Main Headline inside Sharp Rectangular Rotating Golden Border Beam -->
+          <div class="hero-rect-frame w-full max-w-[580px] mb-6 reveal" data-delay="140">
+            <div class="hero-rect-inner">
+              <h1 class="font-bn-display font-bold text-2xl sm:text-3xl md:text-[2.3rem] leading-[1.35] gold-text-shimmer m-0">
+                আপনি যাকাত দেওয়ার জন্য<br/>প্রস্তুতি নিচ্ছেন তো?
+              </h1>
+            </div>
+          </div>
+
+          <!-- 3. Sub-Ribbon -->
+          <div class="sub-ribbon w-full max-w-[560px] px-4 py-2.5 mb-5 reveal" data-delay="240">
+            <h2 class="font-bn-display font-bold text-base sm:text-lg md:text-[1.25rem] m-0">
+              কোথায় যাকাত দিচ্ছেন? চিন্তাভাবনা করছেন তো?
+            </h2>
+          </div>
+
+          <!-- 4. Main Paragraph -->
+          <div class="w-full max-w-[580px] bg-[#021c15]/78 border border-[#D4AF37]/40 rounded-xl p-5 sm:p-7 reveal" data-delay="320">
+            <p class="text-[15.5px] sm:text-[1.08rem] md:text-[1.15rem] leading-[1.9] text-[#f5f2e8] m-0">
+              আপনার যাকাতটি প্রত্যেককে খণ্ড খণ্ড করে না দিয়ে, ৫০০-১০০০ করে না দিয়ে এমন অঙ্কের নির্ধারণ করুন যে অঙ্কটা একজন ব্যক্তিকে স্বাবলম্বী করবে কিংবা তার ছোটখাটো প্রয়োজনগুলোকে পূরণ করবে এবং সে যেন সর্বনিম্ন টাকাটা পেয়ে নিজের পক্ষ থেকে কোনো ঋণ থেকে নিজের দায়কে সরাতে পারে।
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Badges -->
+        <div class="order-3 lg:col-span-3 badge-col-right grid grid-cols-2 lg:grid-cols-1 gap-7">
+          <!-- Badge 2 -->
+          <div class="badge-item reveal" data-delay="260">
+            <svg class="badge-star-ring" viewBox="0 0 220 220" fill="none">
+              <defs>
+                <linearGradient id="ringGrad2" x1="0" y1="0" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f5df8c"/>
+                  <stop offset="50%" stop-color="#d4af37"/>
+                  <stop offset="100%" stop-color="#9c7a1e"/>
+                </linearGradient>
+              </defs>
+              <g transform="translate(110,110)">
+                <rect x="-72" y="-72" width="144" height="144" rx="8" stroke="url(#ringGrad2)" stroke-width="2.2" fill="rgba(212,175,55,0.08)"/>
+                <rect x="-72" y="-72" width="144" height="144" rx="8" stroke="url(#ringGrad2)" stroke-width="2" transform="rotate(30)" fill="rgba(212,175,55,0.06)"/>
+                <rect x="-72" y="-72" width="144" height="144" rx="8" stroke="url(#ringGrad2)" stroke-width="2" transform="rotate(60)" fill="rgba(212,175,55,0.06)"/>
+                <circle r="98" stroke="rgba(245,223,140,0.45)" stroke-width="1.2" stroke-dasharray="5 6"/>
+              </g>
+            </svg>
+            <div class="badge-circle-core">
+              <svg class="w-9 h-9 mb-2 text-[#f5df8c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="7" r="3"/>
+                <path d="M4 14l4.5-1.5a2 2 0 0 1 1.3.1L14 14.5h3a2 2 0 0 1 0 4h-6.5a4 4 0 0 1-2-.5L4 16M4 13v5"/>
+              </svg>
+              <p class="font-bn-display font-bold text-xs sm:text-[0.95rem] text-[#fff4c9] leading-snug m-0">
+                সঠিক ও উপযুক্ত<br/>ব্যক্তির হাতে<br/>যাকাত দিন
+              </p>
+            </div>
+          </div>
+
+          <!-- Badge 4 -->
+          <div class="badge-item reveal" data-delay="420">
+            <svg class="badge-star-ring" viewBox="0 0 220 220" fill="none">
+              <defs>
+                <linearGradient id="ringGrad4" x1="0" y1="0" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f5df8c"/>
+                  <stop offset="50%" stop-color="#d4af37"/>
+                  <stop offset="100%" stop-color="#9c7a1e"/>
+                </linearGradient>
+              </defs>
+              <g transform="translate(110,110)">
+                <rect x="-72" y="-72" width="144" height="144" rx="8" stroke="url(#ringGrad4)" stroke-width="2.2" fill="rgba(212,175,55,0.08)"/>
+                <rect x="-72" y="-72" width="144" height="144" rx="8" stroke="url(#ringGrad4)" stroke-width="2" transform="rotate(30)" fill="rgba(212,175,55,0.06)"/>
+                <rect x="-72" y="-72" width="144" height="144" rx="8" stroke="url(#ringGrad4)" stroke-width="2" transform="rotate(60)" fill="rgba(212,175,55,0.06)"/>
+                <circle r="98" stroke="rgba(245,223,140,0.45)" stroke-width="1.2" stroke-dasharray="5 6"/>
+              </g>
+            </svg>
+            <div class="badge-circle-core">
+              <svg class="w-9 h-9 mb-2 text-[#f5df8c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="7" r="3.2"/>
+                <path d="M5.5 20.5v-1.2a5.5 5.5 0 0 1 5.5-5.5h2a5.5 5.5 0 0 1 5.5 5.5v1.2"/>
+              </svg>
+              <p class="font-bn-display font-bold text-[11.5px] sm:text-[0.88rem] text-[#fff4c9] leading-snug m-0">
+                অভাবী কিন্তু হাত পাতে না<br/>এমন ব্যক্তিকে<br/>নির্বাচন করুন
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Bottom Ribbon -->
+      <footer class="bottom-ribbon w-full max-w-[940px] px-5 py-3 text-center mt-9 reveal" data-delay="480">
+        <p class="font-bn-display font-bold text-sm sm:text-base md:text-[1.18rem] m-0">
+          যাকাত হোক স্বাবলম্বী করার টেকসই মাধ্যম • হিসাব করে সঠিক খাতে যাকাত দিন
+        </p>
+      </footer>
+
+      <!-- 6. Creator Pill Badge -->
+      <div class="mt-5 reveal" data-delay="540">
+        <div class="creator-pill font-bn-display text-sm sm:text-base">
+          <span>✦</span>
+          <span>ব্যানার প্রস্তুতকারী: এনামুল হাসান</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Outside Controls -->
+  <section class="w-full max-w-[1200px] flex flex-wrap items-center justify-center gap-3.5 mt-5" aria-label="নিয়ন্ত্রণ বাটন">
+    <button id="replayBtn" type="button" class="ctrl-btn">
+      <span>↻</span>
+      <span>অ্যানিমেশন রিপ্লে করুন</span>
+    </button>
+    <button id="shareBtn" type="button" class="ctrl-btn">
+      <span>🔗</span>
+      <span>শেয়ার করুন</span>
+    </button>
+  </section>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-[#480c2c] text-[#fff7d6] border border-[#f5df8c] shadow-xl text-sm font-semibold opacity-0 pointer-events-none transition-opacity duration-300 z-50"
+  ></div>
+
+  <script>
+    // Subtle floating golden particles
+    (function initDust() {
+      const canvas = document.getElementById('dustCanvas');
+      const card = document.getElementById('posterCard');
+      if (!canvas || !card) return;
+      const ctx = canvas.getContext('2d');
+      let motes = [];
+      let raf = null;
+
+      function resize() {
+        const rect = card.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(rect.width));
+        canvas.height = Math.max(1, Math.floor(rect.height));
+        const count = Math.min(44, Math.max(16, Math.floor(canvas.width / 28)));
+        motes = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 0.9 + Math.random() * 2,
+          vy: -(0.16 + Math.random() * 0.4),
+          vx: (Math.random() - 0.5) * 0.24,
+          alpha: 0.18 + Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const m of motes) {
+          m.y += m.vy;
+          m.x += m.vx;
+          m.phase += 0.022;
+          if (m.y < -10) m.y = canvas.height + 10;
+          if (m.x < -10) m.x = canvas.width + 10;
+          if (m.x > canvas.width + 10) m.x = -10;
+          const a = m.alpha * (0.65 + 0.35 * Math.sin(m.phase));
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245, 223, 140, ${a.toFixed(3)})`;
+          ctx.fill();
+        }
+        raf = requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      if (raf) cancelAnimationFrame(raf);
+      tick();
+    })();
+
+    // Staggered entrance animation & replay
+    function playReveal() {
+      const card = document.getElementById('posterCard');
+      const els = document.querySelectorAll('.reveal');
+      if (card) card.classList.add('is-replaying');
+      els.forEach((el) => el.classList.remove('is-visible'));
+
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          if (card) card.classList.remove('is-replaying');
+          els.forEach((el) => {
+            const delay = Number(el.getAttribute('data-delay') || 0);
+            setTimeout(() => el.classList.add('is-visible'), delay);
+          });
+        }, 60);
+      });
+    }
+
+    function notify(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(notify._t);
+      notify._t = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2600);
+    }
+
+    document.getElementById('replayBtn')?.addEventListener('click', () => {
+      playReveal();
+      notify('অ্যানিমেশন আবার শুরু হয়েছে');
+    });
+
+    document.getElementById('shareBtn')?.addEventListener('click', () => {
+      const url = window.location.href;
+      try {
+        const input = document.createElement('input');
+        input.value = url;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+        notify('লিংক কপি হয়েছে — সহজেই শেয়ার করতে পারেন');
+      } catch (e) {
+        notify('অ্যাড্রেস বার থেকে লিংক কপি করুন');
+      }
+    });
+
+    window.addEventListener('load', playReveal);
+  </script>
+</body>
+</html>
