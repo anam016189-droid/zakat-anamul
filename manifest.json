@@ -1,0 +1,17 @@
+{
+  "name": "যাকাত হিসাব",
+  "short_name": "যাকাত হিসাব",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#051f15",
+  "theme_color": "#072b1d",
+  "icons": [
+    {
+      "src": "./icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512x512.png" />
+<link rel="apple-touch-icon" href="./icons/icon-512x512.png" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>যাকাত হিসাব — প্রস্তুতকারক: এনামুল হাসান</title>
+  <meta name="theme-color" content="#072b1d" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #051f15;
+      --bg-emerald: #0a3524;
+      --gold: #e6c166;
+      --gold-bright: #ffd978;
+      --cream: #f7f1df;
+      --muted: #cde0d6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Hind Siliguri", sans-serif;
+      background: radial-gradient(circle at top, #0e4a32 0%, var(--bg-dark) 72%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    .page-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 16px 56px;
+    }
+
+    /* Top right-to-left sliding headline */
+    .marquee-box {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(230, 193, 102, 0.45);
+      border-radius: 999px;
+      background: rgba(6, 31, 21, 0.85);
+      padding: 10px 0;
+      margin-bottom: 28px;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: slideRTL 18s linear infinite;
+    }
+
+    .marquee-box:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-text {
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      padding-right: 64px;
+    }
+
+    @keyframes slideRTL {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Circular nodes */
+    .nodes-row {
+      display: grid;
+      gap: 24px;
+      justify-items: center;
+      margin-bottom: 28px;
+    }
+
+    .nodes-top {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .nodes-bottom-wrap {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(230, 193, 102, 0.25);
+      border-radius: 24px;
+      padding: 36px 18px;
+      margin-top: 28px;
+      background: rgba(5, 29, 20, 0.72);
+    }
+
+    .watermark-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(4.5rem, 16vw, 10rem);
+      font-weight: 700;
+      color: rgba(230, 193, 102, 0.06);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    .watermark-tracks {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+      opacity: 0.28;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .wm-line {
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 0.85rem;
+      color: var(--gold);
+    }
+
+    .wm-line span {
+      display: inline-block;
+      padding-right: 48px;
+      animation: slideRTL 24s linear infinite;
+    }
+
+    .nodes-bottom {
+      position: relative;
+      z-index: 2;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      margin-bottom: 0;
+    }
+
+    .node-card {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .node-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 217, 120, 0.75);
+      animation: spinRing 16s linear infinite;
+      pointer-events: none;
+    }
+
+    .node-ring::after {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 12px var(--gold-bright);
+      transform: translateX(-50%);
+    }
+
+    @keyframes spinRing {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .node-content {
+      position: relative;
+      z-index: 2;
+      background: rgba(8, 43, 29, 0.92);
+      border: 1px solid rgba(230, 193, 102, 0.45);
+      border-radius: 50%;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    /* Central card with traveling lighting border */
+    .center-card-wrap {
+      position: relative;
+      border-radius: 22px;
+      padding: 3px;
+      overflow: hidden;
+      margin: 18px auto 26px;
+    }
+
+    .center-card-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -60%;
+      background: conic-gradient(
+        transparent 0deg,
+        transparent 270deg,
+        var(--gold-bright) 320deg,
+        transparent 360deg
+      );
+      animation: spinRing 7s linear infinite;
+    }
+
+    .center-card {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(160deg, #0c3d29, #062418);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .center-card h1 {
+      color: var(--gold-bright);
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      margin-bottom: 10px;
+    }
+
+    .center-card h2 {
+      color: var(--cream);
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .center-card p {
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    /* CTA & Credit */
+    .cta-area {
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    .cta-btn {
+      background: linear-gradient(135deg, var(--gold-bright), #c99b38);
+      color: #062216;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 28px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .credit-wrap {
+      position: relative;
+      display: inline-block;
+      margin-top: 18px;
+      padding: 2px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .credit-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -120%;
+      background: conic-gradient(transparent, var(--gold-bright), transparent 65%);
+      animation: spinRing 6s linear infinite;
+    }
+
+    .credit-badge {
+      position: relative;
+      z-index: 1;
+      background: #062418;
+      color: var(--gold);
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #093222;
+      border: 1px solid rgba(230, 193, 102, 0.5);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .modal-box label {
+      display: block;
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: var(--cream);
+    }
+
+    .modal-box input {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(230, 193, 102, 0.35);
+      background: #041b12;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .calc-result {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(230, 193, 102, 0.12);
+      color: var(--gold-bright);
+      font-weight: 700;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrap">
+    <!-- Top sliding header -->
+    <div class="marquee-box">
+      <div class="marquee-track">
+        <span class="marquee-text">যাকাত হকদারের অধিকার, উপযুক্ত ব্যক্তির হাতে পৌঁছে দেওয়া আপনার দায়িত্ব</span>
+        <span class="marquee-text">যাকাত হকদারের অধিকার, উপযুক্ত ব্যক্তির হাতে পৌঁছে দেওয়া আপনার দায়িত্ব</span>
+      </div>
+    </div>
+
+    <!-- Top 2 circular nodes -->
+    <section class="nodes-row nodes-top">
+      <div class="node-card">
+        <div class="node-ring"></div>
+        <div class="node-content">হিসাব করে যাকাত দিন</div>
+      </div>
+      <div class="node-card">
+        <div class="node-ring"></div>
+        <div class="node-content">আপনার চারপাশের উপযুক্ত ব্যক্তিকে খোঁজ করুন</div>
+      </div>
+    </section>
+
+    <!-- Central card -->
+    <section class="center-card-wrap">
+      <div class="center-card">
+        <h1>আপনি যাকাত দেওয়ার জন্য প্রস্তুতি নিচ্ছেন তো?</h1>
+        <h2>কোথায় যাকাত দিচ্ছেন? চিন্তাভাবনা করছেন তো?</h2>
+        <p>
+          আপনার যাকাতটি প্রত্যেককে খণ্ড খণ্ড করে না দিয়ে, ৫০০ ১০০০ করে না দিয়ে এমন অংকের নির্ধারণ করুন যে অংকটা একজন ব্যক্তিকে স্বাবলম্বী করবে কিংবা তার ছোটখাটো প্রয়োজনগুলোকে পূরণ করবে এবং সে যেন সর্বনিম্ন টাকাটা পেয়ে নিজের পক্ষ থেকে কোনো ঋণ থেকে নিজের দায়কে সারাতে পারে।
+        </p>
+      </div>
+    </section>
+
+    <!-- Bottom 3 circular nodes with contained watermarks -->
+    <section class="nodes-bottom-wrap">
+      <div class="watermark-center">যাকাত</div>
+      <div class="watermark-tracks">
+        <div class="wm-line"><span>অভাবী কিন্তু হাত পাতে না এমন ব্যক্তিকে নির্বাচন করুন</span><span>অভাবী কিন্তু হাত পাতে না এমন ব্যক্তিকে নির্বাচন করুন</span></div>
+        <div class="wm-line"><span>অভাবী কিন্তু হাত পাতে না এমন ব্যক্তিকে নির্বাচন করুন</span><span>অভাবী কিন্তু হাত পাতে না এমন ব্যক্তিকে নির্বাচন করুন</span></div>
+        <div class="wm-line"><span>অভাবী কিন্তু হাত পাতে না এমন ব্যক্তিকে নির্বাচন করুন</span><span>অভাবী কিন্তু হাত পাতে না এমন ব্যক্তিকে নির্বাচন করুন</span></div>
+        <div class="wm-line"><span>অভাবী কিন্তু হাত পাতে না এমন ব্যক্তিকে নির্বাচন করুন</span><span>অভাবী কিন্তু হাত পাতে না এমন ব্যক্তিকে নির্বাচন করুন</span></div>
+      </div>
+
+      <div class="nodes-row nodes-bottom">
+        <div class="node-card">
+          <div class="node-ring"></div>
+          <div class="node-content">অভাবী কিন্তু হাত পাতে না এমন ব্যক্তিকে নির্বাচন করুন</div>
+        </div>
+        <div class="node-card">
+          <div class="node-ring"></div>
+          <div class="node-content">সঠিক ও বিশ্বস্ত ব্যক্তির হাতে যাকাত দিন</div>
+        </div>
+        <div class="node-card">
+          <div class="node-ring"></div>
+          <div class="node-content">যার মধ্যে অনেকগুলো খাত রয়েছে তাকে যাকাত দিন</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA & Credit -->
+    <div class="cta-area">
+      <button class="cta-btn" id="openCalcBtn" type="button">+ যাকাত প্রস্তুতকারী: এখানে যান</button>
+      <br />
+      <div class="credit-wrap">
+        <div class="credit-badge">পরিচালনায়: এনামুল হাসান</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Zakat Calculator Modal -->
+  <div class="modal" id="calcModal" aria-hidden="true">
+    <div class="modal-box">
+      <h3 style="color: var(--gold-bright);">যাকাত হিসাবকারী (২.৫%)</h3>
+      <label for="cashInput">নগদ অর্থ ও ব্যাংক ব্যালেন্স</label>
+      <input id="cashInput" type="number" min="0" value="0" />
+
+      <label for="goldInput">স্বর্ণ ও রৌপ্যের আনুমানিক মূল্য</label>
+      <input id="goldInput" type="number" min="0" value="0" />
+
+      <label for="bizInput">ব্যবসায়িক সম্পদ</label>
+      <input id="bizInput" type="number" min="0" value="0" />
+
+      <div class="calc-result" id="calcResult">মোট প্রদেয় যাকাত: ০ টাকা</div>
+
+      <div class="modal-actions">
+        <button class="cta-btn" style="flex:1; padding:10px;" id="calcBtn" type="button">হিসাব করুন</button>
+        <button class="cta-btn" style="background:#154b35; color:#fff; padding:10px 16px;" id="closeCalcBtn" type="button">বন্ধ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("calcModal");
+    const openBtn = document.getElementById("openCalcBtn");
+    const closeBtn = document.getElementById("closeCalcBtn");
+    const calcBtn = document.getElementById("calcBtn");
+    const resultEl = document.getElementById("calcResult");
+
+    openBtn.addEventListener("click", () => modal.classList.add("open"));
+    closeBtn.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    calcBtn.addEventListener("click", () => {
+      const cash = Number(document.getElementById("cashInput").value) || 0;
+      const gold = Number(document.getElementById("goldInput").value) || 0;
+      const biz = Number(document.getElementById("bizInput").value) || 0;
+      const zakat = (cash + gold + biz) * 0.025;
+      resultEl.textContent = `মোট প্রদেয় যাকাত: ${zakat.toLocaleString("bn-BD")} টাকা`;
+    });
+  </script>
+</body>
+</html>
